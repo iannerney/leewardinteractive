@@ -1,9 +1,11 @@
 import Image from "next/image";
 import { cacheLife } from "next/cache";
 import { ContactForm } from "@/components/ContactForm";
+import { NavScroll } from "@/components/NavScroll";
 import { RevealObserver } from "@/components/Reveal";
 import { Spotlight } from "@/components/Spotlight";
 import { TiltCard } from "@/components/TiltCard";
+import { WindLines } from "@/components/WindLines";
 import { Wordmark } from "@/components/Wordmark";
 import { projects } from "@/lib/projects";
 
@@ -40,11 +42,13 @@ export default function Home() {
   return (
     <>
       <RevealObserver />
+      <NavScroll />
       <a className="skip" href="#main">
         Skip to content
       </a>
 
       <header className="nav">
+        <div className="nav__inner container">
         <a href="#top" className="nav__brand" aria-label="Leeward Interactive, back to top">
           <Wordmark className="nav__logo" />
         </a>
@@ -63,6 +67,7 @@ export default function Home() {
             </li>
           </ul>
         </nav>
+        </div>
       </header>
 
       <main id="main">
@@ -72,7 +77,7 @@ export default function Home() {
             <div className="blob blob--a" />
             <div className="blob blob--b" />
             <div className="blob blob--c" />
-            <div className="grid-lines" />
+            <WindLines />
           </div>
           <Spotlight />
           <div className="hero__inner container">

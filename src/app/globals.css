@@ -14,7 +14,7 @@
   --card: rgba(255, 255, 255, 0.035);
   --radius: 22px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --display: var(--font-display), "Josefin Sans", system-ui, sans-serif;
+  --display: var(--font-display), "Sora", system-ui, sans-serif;
   --body: var(--font-body), Inter, system-ui, sans-serif;
 }
 
@@ -142,7 +142,7 @@ img {
   align-items: center;
   gap: 10px;
   padding: var(--pad);
-  border-radius: 999px;
+  border-radius: 8px;
   font-family: var(--display);
   font-weight: 600;
   font-size: 1rem;
@@ -193,21 +193,27 @@ img {
 /* ---------- Nav ---------- */
 .nav {
   position: fixed;
-  inset: 16px 16px auto;
+  inset: 0 0 auto;
   z-index: 50;
+  border-bottom: 1px solid transparent;
+  transition:
+    background 0.35s,
+    border-color 0.35s,
+    backdrop-filter 0.35s;
+  animation: drop-in 1s var(--ease) 0.2s both;
+}
+.nav[data-scrolled] {
+  background: rgba(4, 24, 44, 0.9);
+  border-bottom-color: var(--line);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+}
+.nav__inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 10px 12px 10px 22px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: rgba(4, 24, 44, 0.55);
-  backdrop-filter: blur(16px) saturate(140%);
-  -webkit-backdrop-filter: blur(16px) saturate(140%);
-  width: min(1200px, 100% - 32px);
-  margin-inline: auto;
-  animation: drop-in 1s var(--ease) 0.2s both;
+  height: 76px;
 }
 .nav__brand {
   display: flex;
@@ -228,7 +234,7 @@ img {
 .nav__links a {
   display: block;
   padding: 8px 14px;
-  border-radius: 999px;
+  border-radius: 6px;
   text-decoration: none;
   font-family: var(--display);
   font-weight: 600;
@@ -241,12 +247,12 @@ img {
 }
 .nav__links a:hover {
   color: #fff;
-  background: rgba(255, 255, 255, 0.06);
 }
 .nav__links .nav__cta {
   color: var(--navy-900);
   background: var(--sky-2);
-  padding: 9px 18px;
+  padding: 10px 18px;
+  margin-left: 8px;
 }
 .nav__links .nav__cta:hover {
   background: #fff;
@@ -325,20 +331,34 @@ img {
     transform: translate(-8vw, -10vh) scale(1.2);
   }
 }
-.grid-lines {
+.wind {
   position: absolute;
   inset: 0;
-  background-image:
-    linear-gradient(rgba(185, 225, 255, 0.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(185, 225, 255, 0.07) 1px, transparent 1px);
-  background-size: 72px 72px;
-  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 20%, transparent 75%);
-  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 20%, transparent 75%);
-  animation: grid-pan 30s linear infinite;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  mask-image: linear-gradient(180deg, transparent, #000 15%, #000 80%, transparent);
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 15%, #000 80%, transparent);
 }
-@keyframes grid-pan {
+.wind__base {
+  stroke-width: 1;
+  opacity: 0.13;
+}
+.wind__gusts path {
+  stroke: #d6eeff;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-dasharray: 90 910;
+  opacity: 0.55;
+  filter: drop-shadow(0 0 6px rgba(124, 196, 255, 0.9));
+  animation: gust 8s linear infinite;
+}
+@keyframes gust {
+  from {
+    stroke-dashoffset: 1000;
+  }
   to {
-    background-position: 72px 72px;
+    stroke-dashoffset: 0;
   }
 }
 .spotlight {
@@ -351,12 +371,10 @@ img {
 .hero__title {
   font-family: var(--display);
   font-weight: 700;
-  font-size: clamp(2.8rem, 8.2vw, 7.4rem);
-  line-height: 0.98;
-  letter-spacing: -0.02em;
+  font-size: clamp(2.5rem, 7.2vw, 6.6rem);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
   margin: 0 0 32px;
-  /* Josefin's tall x-height sits high; nudge the baseline for tighter lines */
-  padding-top: 0.08em;
 }
 .hero__title .line {
   display: block;
@@ -498,9 +516,8 @@ img {
   font-weight: 700;
   font-size: clamp(2.2rem, 5.2vw, 4.4rem);
   line-height: 1.02;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.03em;
   margin: 0;
-  padding-top: 0.06em;
 }
 .lead {
   font-size: clamp(1.05rem, 1.4vw, 1.2rem);
@@ -579,9 +596,8 @@ img {
   font-weight: 700;
   font-size: clamp(2rem, 4vw, 3.3rem);
   line-height: 1;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.025em;
   margin: 0 0 18px;
-  padding-top: 0.06em;
 }
 .project__summary {
   color: var(--ink-2);
@@ -1004,8 +1020,8 @@ img {
   }
 }
 @media (max-width: 640px) {
-  .nav {
-    padding-left: 16px;
+  .nav__inner {
+    height: 64px;
   }
   .nav__logo {
     height: 28px;

@@ -107,9 +107,6 @@ export default function Home() {
               </a>
             </div>
           </div>
-          <a href="#work" className="scroll-cue" aria-label="Scroll to selected work">
-            <span />
-          </a>
         </section>
 
         {/* MARQUEE */}

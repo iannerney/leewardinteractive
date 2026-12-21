@@ -141,3 +141,18 @@ test.describe("SEO", () => {
     expect(await (await request.get("/sitemap.xml")).text()).toContain("<loc>https://www.leewardinteractive.com/</loc>");
   });
 });
+
+test("scrolled nav covers the strip above the viewport (iOS status bar area)", async ({ page }) => {
+  await page.goto("/");
+  await page.evaluate(() => window.scrollTo(0, 600));
+  await expect(page.locator("header.nav")).toHaveAttribute("data-scrolled", "");
+  const cover = await page.locator("header.nav").evaluate((nav) => {
+    const s = getComputedStyle(nav, "::before");
+    return { bottom: s.bottom, height: parseFloat(s.height), bg: s.backgroundColor };
+  });
+  // Sits directly above the bar, is tall enough for any status bar, and is opaque.
+  expect(parseFloat(cover.bottom)).toBeGreaterThanOrEqual(60);
+  expect(cover.height).toBeGreaterThanOrEqual(100);
+  expect(cover.bg).toBe("rgb(4, 24, 44)");
+  await expect.poll(() => page.locator("header.nav").evaluate((n) => getComputedStyle(n, "::before").opacity)).toBe("1");
+});

@@ -204,6 +204,22 @@ img {
     backdrop-filter 0.35s;
   animation: drop-in 1s var(--ease) 0.2s both;
 }
+/* iOS Safari (26+) draws the page behind the status bar, above the top of the viewport.
+   A fixed bar at top: 0 starts below that strip, so scrolled content would show through
+   above it. This extends the bar's backdrop upward to cover the strip. */
+.nav::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 100%;
+  height: 200px;
+  background: var(--navy-900);
+  opacity: 0;
+  transition: opacity 0.35s;
+  pointer-events: none;
+}
+.nav[data-scrolled]::before {
+  opacity: 1;
+}
 .nav[data-scrolled] {
   background: rgba(4, 24, 44, 0.9);
   border-bottom-color: var(--line);

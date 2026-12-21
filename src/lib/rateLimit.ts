@@ -16,3 +16,8 @@ export function rateLimit(key: string, limit = 5, windowMs = 10 * 60 * 1000): bo
   if (hits.size > 5000) hits.clear();
   return true;
 }
+
+/** Test helper: forget every recorded hit. */
+export function resetRateLimit() {
+  hits.clear();
+}

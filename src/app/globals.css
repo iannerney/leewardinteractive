@@ -1004,3 +1004,17 @@ img {
     transform: none !important;
   }
 }
+
+/* ---------- 404 ---------- */
+.not-found {
+  min-height: 100svh;
+  display: grid;
+  place-content: center;
+  justify-items: start;
+  gap: 8px;
+  padding: 24px;
+  background: radial-gradient(120% 90% at 50% 0%, #0d4a7e 0%, var(--brand) 35%, var(--navy-900) 75%);
+}
+.not-found .btn {
+  margin-top: 28px;
+}

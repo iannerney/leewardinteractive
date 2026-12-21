@@ -39,14 +39,13 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+  position: relative;
 }
 
 /* Film grain. Absolutely positioned over the whole document rather than fixed to the
    viewport: a fixed full-screen layer would be the top-most fixed element at the top edge,
-   and iOS Safari would sample it (transparent) instead of the nav for the status bar tint. */
-body {
-  position: relative;
-}
+   and iOS Safari would sample it (transparent) instead of the nav for the status bar tint.
+   It is anchored to body, which is position: relative for that reason. */
 body::after {
   content: "";
   position: absolute;

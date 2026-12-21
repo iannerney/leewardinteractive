@@ -141,3 +141,30 @@ test.describe("SEO", () => {
     expect(await (await request.get("/sitemap.xml")).text()).toContain("<loc>https://www.leewardinteractive.com/</loc>");
   });
 });
+
+test("scrolled nav is the only fixed layer at the top edge and is opaque (iOS status bar tint)", async ({ page }) => {
+  await page.goto("/");
+  await page.evaluate(() => window.scrollTo(0, 600));
+  const nav = page.locator("header.nav");
+  await expect(nav).toHaveAttribute("data-scrolled", "");
+  // Fully opaque: iOS Safari only tints the status bar from a solid background-color.
+  await expect.poll(() => nav.evaluate((n) => getComputedStyle(n).backgroundColor)).toBe("rgb(4, 24, 44)");
+  expect(await nav.evaluate((n) => getComputedStyle(n).backdropFilter)).toBe("none");
+
+  const fixedAtTop = await page.evaluate(() => {
+    const found: string[] = [];
+    const check = (el: Element, pseudo?: string) => {
+      const s = getComputedStyle(el, pseudo);
+      if (s.position === "fixed" && s.display !== "none" && parseFloat(s.top) <= 4) {
+        found.push(el.tagName.toLowerCase() + (pseudo ?? ""));
+      }
+    };
+    for (const el of document.querySelectorAll("*")) {
+      check(el);
+      check(el, "::before");
+      check(el, "::after");
+    }
+    return found;
+  });
+  expect(fixedAtTop).toEqual(["header"]);
+});

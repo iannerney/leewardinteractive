@@ -4,6 +4,7 @@ import { ContactForm } from "@/components/ContactForm";
 import { NavScroll } from "@/components/NavScroll";
 import { RevealObserver } from "@/components/Reveal";
 import { Spotlight } from "@/components/Spotlight";
+import { StructuredData } from "@/components/StructuredData";
 import { TiltCard } from "@/components/TiltCard";
 import { WindLines } from "@/components/WindLines";
 import { Wordmark } from "@/components/Wordmark";
@@ -41,6 +42,7 @@ const timeline = [
 export default function Home() {
   return (
     <>
+      <StructuredData />
       <RevealObserver />
       <NavScroll />
       <a className="skip" href="#main">
@@ -151,7 +153,7 @@ export default function Home() {
                         </div>
                         <Image
                           src={p.image}
-                          alt={`${p.name} website`}
+                          alt={`Screenshot of the ${p.name} website`}
                           width={1374}
                           height={860}
                           sizes="(max-width: 900px) 100vw, 640px"

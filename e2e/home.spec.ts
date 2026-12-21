@@ -109,3 +109,35 @@ test("sends security headers", async ({ request }) => {
   expect(headers["x-frame-options"]).toBe("DENY");
   expect(headers["x-powered-by"]).toBeUndefined();
 });
+
+test.describe("SEO", () => {
+  test("has canonical, description and one h1", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://www.leewardinteractive.com");
+    const description = await page.locator('meta[name="description"]').getAttribute("content");
+    expect(description!.length).toBeGreaterThan(70);
+    expect(description!.length).toBeLessThanOrEqual(170);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
+    await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveCount(1);
+  });
+
+  test("every image has alt text", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator('img:not([alt]), img[alt=""]')).toHaveCount(0);
+  });
+
+  test("ships valid structured data", async ({ page }) => {
+    await page.goto("/");
+    const raw = await page.locator('script[type="application/ld+json"]').textContent();
+    const graph = JSON.parse(raw!)["@graph"] as { "@type": string; [k: string]: unknown }[];
+    const org = graph.find((n) => n["@type"] === "Organization");
+    expect(org).toMatchObject({ name: "Leeward Interactive", legalName: "IMN Services, LLC" });
+    const list = graph.find((n) => n["@type"] === "ItemList");
+    expect(list!.itemListElement).toHaveLength(4);
+  });
+
+  test("serves robots.txt and a sitemap", async ({ request }) => {
+    expect(await (await request.get("/robots.txt")).text()).toContain("Sitemap: https://www.leewardinteractive.com/sitemap.xml");
+    expect(await (await request.get("/sitemap.xml")).text()).toContain("<loc>https://www.leewardinteractive.com/</loc>");
+  });
+});

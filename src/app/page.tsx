@@ -207,12 +207,6 @@ export default function Home() {
                 smaller and more personal: a place to build products I care about and to partner with a very select
                 group of clients.
               </p>
-              <blockquote className="callout">
-                <p>
-                  Outside of my full-time role, I occasionally take on select web or app projects for fun. If you have
-                  an idea you&apos;d like to bring to life, feel free to reach out.
-                </p>
-              </blockquote>
             </div>
             <ol className="timeline" data-reveal>
               {timeline.map((t) => (

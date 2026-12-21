@@ -735,31 +735,6 @@ img {
   gap: clamp(48px, 8vw, 120px);
   align-items: start;
 }
-.callout {
-  position: relative;
-  margin: 40px 0 0;
-  padding: 28px 30px;
-  border-radius: var(--radius);
-  background: linear-gradient(135deg, rgba(53, 107, 155, 0.35), rgba(8, 60, 106, 0.35));
-  border: 1px solid rgba(124, 196, 255, 0.25);
-  font-family: var(--display);
-  font-size: clamp(1.15rem, 1.7vw, 1.4rem);
-  line-height: 1.45;
-  color: #fff;
-}
-.callout p {
-  margin: 0;
-}
-.callout::before {
-  content: "“";
-  position: absolute;
-  top: -34px;
-  left: 18px;
-  font-size: 6rem;
-  line-height: 1;
-  color: var(--sky);
-  font-family: Georgia, serif;
-}
 .timeline {
   list-style: none;
   margin: 0;

@@ -232,6 +232,15 @@ img {
   height: 34px;
   width: auto;
 }
+/* Trademark mark that sits at the top-right corner of a wordmark. */
+.tm {
+  align-self: flex-start;
+  margin-left: 3px;
+  font-family: var(--body);
+  font-size: 0.6rem;
+  line-height: 1;
+  color: var(--ink-2);
+}
 .nav__links {
   list-style: none;
   display: flex;
@@ -944,8 +953,23 @@ img {
   width: auto;
   color: #fff;
 }
+.footer__brand {
+  display: flex;
+}
+.footer__legal {
+  display: grid;
+  gap: 4px;
+  text-align: center;
+}
 .footer p {
   margin: 0;
+}
+.footer__legal a {
+  color: var(--ink-2);
+  text-underline-offset: 3px;
+}
+.footer__legal a:hover {
+  color: #fff;
 }
 .footer__top {
   text-decoration: none;

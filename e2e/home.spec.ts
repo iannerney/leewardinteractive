@@ -42,6 +42,13 @@ test.describe("home page", () => {
 
   test("names the legal entity and never the employer", async ({ page }) => {
     await expect(page.getByRole("contentinfo")).toContainText("IMN Services, LLC, d/b/a Leeward Interactive");
+    await expect(page.getByRole("contentinfo")).toContainText("Leeward Interactive™ is a trademark of Ian Nerney.");
+    await expect(page.getByRole("contentinfo").getByRole("link", { name: "Ian Nerney" })).toHaveAttribute(
+      "href",
+      "https://iannerney.com",
+    );
+    // One mark beside the nav logo, one beside the footer logo.
+    await expect(page.locator(".tm")).toHaveCount(2);
     await expect(page.locator("body")).not.toContainText(/webstaurant/i);
   });
 

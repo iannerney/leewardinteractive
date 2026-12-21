@@ -53,6 +53,9 @@ export default function Home() {
         <div className="nav__inner container">
         <a href="#top" className="nav__brand" aria-label="Leeward Interactive, back to top">
           <Wordmark className="nav__logo" />
+          <span className="tm" aria-hidden>
+            ™
+          </span>
         </a>
         <nav aria-label="Primary">
           <ul className="nav__links">
@@ -244,10 +247,24 @@ export default function Home() {
 
       <footer className="footer">
         <div className="container footer__inner">
-          <Wordmark className="footer__logo" />
-          <p>
-            © <CopyrightYear /> IMN Services, LLC, d/b/a Leeward Interactive
-          </p>
+          <span className="footer__brand">
+            <Wordmark className="footer__logo" />
+            <span className="tm" aria-hidden>
+              ™
+            </span>
+          </span>
+          <div className="footer__legal">
+            <p>
+              © <CopyrightYear /> IMN Services, LLC, d/b/a Leeward Interactive
+            </p>
+            <p>
+              Leeward Interactive™ is a trademark of{" "}
+              <a href="https://iannerney.com" target="_blank" rel="noopener">
+                Ian Nerney
+              </a>
+              .
+            </p>
+          </div>
           <a href="#top" className="footer__top">
             Back to top ↑
           </a>

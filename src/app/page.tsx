@@ -53,9 +53,6 @@ export default function Home() {
         <div className="nav__inner container">
         <a href="#top" className="nav__brand" aria-label="Leeward Interactive, back to top">
           <Wordmark className="nav__logo" />
-          <span className="tm" aria-hidden>
-            ™
-          </span>
         </a>
         <nav aria-label="Primary">
           <ul className="nav__links">
@@ -247,12 +244,7 @@ export default function Home() {
 
       <footer className="footer">
         <div className="container footer__inner">
-          <span className="footer__brand">
-            <Wordmark className="footer__logo" />
-            <span className="tm" aria-hidden>
-              ™
-            </span>
-          </span>
+          <Wordmark className="footer__logo" />
           <div className="footer__legal">
             <p>
               © <CopyrightYear /> IMN Services, LLC, d/b/a Leeward Interactive

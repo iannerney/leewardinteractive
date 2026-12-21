@@ -47,8 +47,9 @@ test.describe("home page", () => {
       "href",
       "https://iannerney.com",
     );
-    // One mark beside the nav logo, one beside the footer logo.
-    await expect(page.locator(".tm")).toHaveCount(2);
+    // The mark is part of the wordmark itself, in the nav and in the footer.
+    await expect(page.locator("svg[aria-label='Leeward Interactive'] text")).toHaveText(["™", "™"]);
+    await expect(page.locator(".nav__brand")).toHaveCSS("text-decoration-line", "none");
     await expect(page.locator("body")).not.toContainText(/webstaurant/i);
   });
 

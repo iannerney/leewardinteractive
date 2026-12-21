@@ -227,19 +227,11 @@ img {
 .nav__brand {
   display: flex;
   color: #fff;
+  text-decoration: none;
 }
 .nav__logo {
   height: 34px;
   width: auto;
-}
-/* Trademark mark that sits at the top-right corner of a wordmark. */
-.tm {
-  align-self: flex-start;
-  margin-left: 3px;
-  font-family: var(--body);
-  font-size: 0.6rem;
-  line-height: 1;
-  color: var(--ink-2);
 }
 .nav__links {
   list-style: none;
@@ -952,9 +944,6 @@ img {
   height: 40px;
   width: auto;
   color: #fff;
-}
-.footer__brand {
-  display: flex;
 }
 .footer__legal {
   display: grid;

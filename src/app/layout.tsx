@@ -1,20 +1,27 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Sora } from "next/font/google";
+import { site } from "@/lib/site";
 import "./globals.css";
 
 const sora = Sora({ subsets: ["latin"], weight: ["400", "600", "700"], variable: "--font-display" });
 const inter = Inter({ subsets: ["latin"], variable: "--font-body" });
 
-const title = "Leeward Interactive | Products and software that help you thrive";
-const description =
-  "Leeward Interactive is a small, independent product studio building web apps, iOS apps and SaaS products. Est. 2016.";
-
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.leewardinteractive.com"),
-  title,
-  description,
-  openGraph: { title, description, url: "/", siteName: "Leeward Interactive", type: "website" },
-  twitter: { card: "summary_large_image", title, description },
+  metadataBase: new URL(site.url),
+  title: site.title,
+  description: site.description,
+  applicationName: site.name,
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: site.title,
+    description: site.description,
+    url: "/",
+    siteName: site.name,
+    type: "website",
+    locale: "en_US",
+  },
+  twitter: { card: "summary_large_image", title: site.title, description: site.description },
+  robots: { index: true, follow: true, googleBot: { "max-image-preview": "large", "max-snippet": -1 } },
 };
 
 export const viewport: Viewport = { themeColor: "#04182c" };

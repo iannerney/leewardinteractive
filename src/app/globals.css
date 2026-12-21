@@ -137,7 +137,7 @@ img {
 
 /* ---------- Buttons ---------- */
 .btn {
-  --pad: 16px 26px;
+  --pad: 12px 20px;
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -145,8 +145,8 @@ img {
   border-radius: 8px;
   font-family: var(--display);
   font-weight: 600;
-  font-size: 1rem;
-  letter-spacing: 0.02em;
+  font-size: 0.92rem;
+  letter-spacing: 0.01em;
   text-decoration: none;
   border: 1px solid transparent;
   cursor: pointer;
@@ -962,6 +962,14 @@ img {
 @media (max-width: 640px) {
   .nav__inner {
     height: 64px;
+  }
+  .btn {
+    --pad: 10px 16px;
+    font-size: 0.86rem;
+  }
+  .nav__links .nav__cta {
+    padding: 8px 14px;
+    font-size: 0.86rem;
   }
   .nav__logo {
     height: 28px;

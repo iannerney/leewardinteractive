@@ -244,7 +244,7 @@ export default function Home() {
         <div className="container footer__inner">
           <Wordmark className="footer__logo" />
           <p>
-            © <CopyrightYear /> IMN Services, LLC, d/b/a Leeward Interactive · Est. 2016
+            © <CopyrightYear /> IMN Services, LLC, d/b/a Leeward Interactive
           </p>
           <a href="#top" className="footer__top">
             Back to top ↑

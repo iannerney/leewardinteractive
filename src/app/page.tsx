@@ -76,9 +76,6 @@ export default function Home() {
           </div>
           <Spotlight />
           <div className="hero__inner container">
-            <p className="eyebrow hero__eyebrow">
-              <span className="pulse" aria-hidden /> Leeward Interactive · Est. 2016
-            </p>
             <h1 className="hero__title">
               <span className="line">
                 <span>We make products</span>

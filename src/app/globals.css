@@ -41,13 +41,18 @@ body {
   overflow-x: hidden;
 }
 
-/* Film grain */
+/* Film grain. Absolutely positioned over the whole document rather than fixed to the
+   viewport: a fixed full-screen layer would be the top-most fixed element at the top edge,
+   and iOS Safari would sample it (transparent) instead of the nav for the status bar tint. */
+body {
+  position: relative;
+}
 body::after {
   content: "";
-  position: fixed;
+  position: absolute;
   inset: 0;
   pointer-events: none;
-  z-index: 100;
+  z-index: 40;
   opacity: 0.06;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
@@ -197,34 +202,21 @@ img {
   position: fixed;
   inset: 0 0 auto;
   z-index: 50;
+  background-color: transparent;
   border-bottom: 1px solid transparent;
   transition:
-    background 0.35s,
-    border-color 0.35s,
-    backdrop-filter 0.35s;
-  animation: drop-in 1s var(--ease) 0.2s both;
+    background-color 0.35s,
+    border-color 0.35s;
+  /* "backwards" (not "both") so no animation stays attached once the bar has dropped in. */
+  animation: drop-in 1s var(--ease) 0.2s backwards;
 }
-/* iOS Safari (26+) draws the page behind the status bar, above the top of the viewport.
-   A fixed bar at top: 0 starts below that strip, so scrolled content would show through
-   above it. This extends the bar's backdrop upward to cover the strip. */
-.nav::before {
-  content: "";
-  position: absolute;
-  inset: auto 0 100%;
-  height: 200px;
-  background: var(--navy-900);
-  opacity: 0;
-  transition: opacity 0.35s;
-  pointer-events: none;
-}
-.nav[data-scrolled]::before {
-  opacity: 1;
-}
+/* iOS Safari (26+) lets the page show through behind the status bar unless the top-most
+   fixed element touching the top edge has a solid background-color, which it then uses to
+   tint that strip. So the scrolled bar is fully opaque (no alpha, no backdrop blur), and
+   nothing else fixed may sit over the top edge (see the grain overlay on body::after). */
 .nav[data-scrolled] {
-  background: rgba(4, 24, 44, 0.9);
+  background-color: var(--navy-900);
   border-bottom-color: var(--line);
-  backdrop-filter: blur(16px) saturate(140%);
-  -webkit-backdrop-filter: blur(16px) saturate(140%);
 }
 .nav__inner {
   display: flex;

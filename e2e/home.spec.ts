@@ -142,17 +142,29 @@ test.describe("SEO", () => {
   });
 });
 
-test("scrolled nav covers the strip above the viewport (iOS status bar area)", async ({ page }) => {
+test("scrolled nav is the only fixed layer at the top edge and is opaque (iOS status bar tint)", async ({ page }) => {
   await page.goto("/");
   await page.evaluate(() => window.scrollTo(0, 600));
-  await expect(page.locator("header.nav")).toHaveAttribute("data-scrolled", "");
-  const cover = await page.locator("header.nav").evaluate((nav) => {
-    const s = getComputedStyle(nav, "::before");
-    return { bottom: s.bottom, height: parseFloat(s.height), bg: s.backgroundColor };
+  const nav = page.locator("header.nav");
+  await expect(nav).toHaveAttribute("data-scrolled", "");
+  // Fully opaque: iOS Safari only tints the status bar from a solid background-color.
+  await expect.poll(() => nav.evaluate((n) => getComputedStyle(n).backgroundColor)).toBe("rgb(4, 24, 44)");
+  expect(await nav.evaluate((n) => getComputedStyle(n).backdropFilter)).toBe("none");
+
+  const fixedAtTop = await page.evaluate(() => {
+    const found: string[] = [];
+    const check = (el: Element, pseudo?: string) => {
+      const s = getComputedStyle(el, pseudo);
+      if (s.position === "fixed" && s.display !== "none" && parseFloat(s.top) <= 4) {
+        found.push(el.tagName.toLowerCase() + (pseudo ?? ""));
+      }
+    };
+    for (const el of document.querySelectorAll("*")) {
+      check(el);
+      check(el, "::before");
+      check(el, "::after");
+    }
+    return found;
   });
-  // Sits directly above the bar, is tall enough for any status bar, and is opaque.
-  expect(parseFloat(cover.bottom)).toBeGreaterThanOrEqual(60);
-  expect(cover.height).toBeGreaterThanOrEqual(100);
-  expect(cover.bg).toBe("rgb(4, 24, 44)");
-  await expect.poll(() => page.locator("header.nav").evaluate((n) => getComputedStyle(n, "::before").opacity)).toBe("1");
+  expect(fixedAtTop).toEqual(["header"]);
 });

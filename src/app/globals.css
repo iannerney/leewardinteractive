@@ -227,6 +227,7 @@ img {
 .nav__brand {
   display: flex;
   color: #fff;
+  text-decoration: none;
 }
 .nav__logo {
   height: 34px;
@@ -944,8 +945,20 @@ img {
   width: auto;
   color: #fff;
 }
+.footer__legal {
+  display: grid;
+  gap: 4px;
+  text-align: center;
+}
 .footer p {
   margin: 0;
+}
+.footer__legal a {
+  color: var(--ink-2);
+  text-underline-offset: 3px;
+}
+.footer__legal a:hover {
+  color: #fff;
 }
 .footer__top {
   text-decoration: none;

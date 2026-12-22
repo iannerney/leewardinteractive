@@ -245,9 +245,18 @@ export default function Home() {
       <footer className="footer">
         <div className="container footer__inner">
           <Wordmark className="footer__logo" />
-          <p>
-            © <CopyrightYear /> IMN Services, LLC, d/b/a Leeward Interactive
-          </p>
+          <div className="footer__legal">
+            <p>
+              © <CopyrightYear /> IMN Services, LLC, d/b/a Leeward Interactive
+            </p>
+            <p>
+              Leeward Interactive™ is a trademark of{" "}
+              <a href="https://iannerney.com" target="_blank" rel="noopener">
+                Ian Nerney
+              </a>
+              .
+            </p>
+          </div>
           <a href="#top" className="footer__top">
             Back to top ↑
           </a>

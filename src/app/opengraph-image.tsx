@@ -21,7 +21,10 @@ export default function OpengraphImage() {
         }}
       >
         <div style={{ display: "flex", flexDirection: "column", lineHeight: 1 }}>
-          <div style={{ fontSize: 44, fontWeight: 700, letterSpacing: 6 }}>LEEWARD</div>
+          <div style={{ display: "flex", alignItems: "flex-start" }}>
+            <div style={{ fontSize: 44, fontWeight: 700, letterSpacing: 6 }}>LEEWARD</div>
+            <div style={{ fontSize: 16, marginLeft: 2, marginTop: 2 }}>™</div>
+          </div>
           <div style={{ fontSize: 31, letterSpacing: 9.5, marginTop: 8 }}>INTERACTIVE</div>
         </div>
         <div style={{ display: "flex", flexWrap: "wrap", fontSize: 84, fontWeight: 700, lineHeight: 1.05, letterSpacing: -3 }}>
